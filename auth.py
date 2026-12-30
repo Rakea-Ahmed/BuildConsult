@@ -283,7 +283,7 @@ def register_company(
     Creates a construction_companies row (partnership_status
     'pending_approval' - NOT an approved partner) plus a users row with
     approval_status 'pending'. The account cannot access the company portal
-    until an authorised consultant approves it via approve_registration().
+    until an authorised administrator approves it via approve_company_registration().
     """
     company_name = (company_name or "").strip()
     contact_name = (contact_name or "").strip()

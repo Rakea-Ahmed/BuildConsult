@@ -66,10 +66,10 @@ def _progress_stepper(status: str) -> None:
     """Show the real workflow position using only database.WORKFLOW_STATUSES.
     'rejected'/'pending_review' are branch states, never pipeline stages."""
     if status == "rejected":
-        st.caption("❌ This request was rejected by the consultant — see feedback below, then resubmit.")
+        st.caption("❌ This request was rejected — see review notes below, then resubmit.")
         return
     if status == "pending_review":
-        st.caption("📨 Submitted — awaiting consultant review.")
+        st.caption("📨 Submitted — submit this project again to share it with construction companies.")
         return
     if status not in database.WORKFLOW_STATUSES:
         st.caption(f"Status: {_status_badge(status)}")
@@ -111,7 +111,7 @@ def _home(actor):
         eyebrow="Customer portal",
         title="Plan your construction project",
         subtitle="Chat with the AI consultant to describe your dream home, or fill in a request manually. "
-                  "A human consultant reviews every brief before any company is contacted.",
+                  "Your AI Consultant will help analyze and improve your project brief before it is shared with construction companies.",
         meta="Budget figures are illustrative estimates — not quotations.",
     )
     projects = _own_projects(actor)
@@ -441,7 +441,7 @@ def _my_projects(actor):
                     st.caption("Rates are sample assumptions stored in the database — not verified Hargeisa market prices.")
 
             if p["status"] in {"draft", "pending_review", "rejected"}:
-                if st.button(f"Submit #{p['id']} for review", key=f"submit_{p['id']}"):
+                if st.button(f"Submit #{p['id']} to companies", key=f"submit_{p['id']}"):
                     res = customer_submit_project(p["id"], actor)
                     if "error" in res:
                         st.error(res["error"])
@@ -449,13 +449,13 @@ def _my_projects(actor):
                         st.success(res["message"])
                         st.rerun()
 
-            with st.expander("Consultant feedback"):
+            with st.expander("Review notes"):
                 try:
                     reviews = get_project_reviews(p["id"], actor)
                 except PermissionError_:
                     reviews = []
                 if not reviews:
-                    st.caption("No consultant review yet.")
+                    st.caption("No review notes yet.")
                 for rv in reviews:
                     decision = "✅ Approved" if rv["decision"] == "approved" else "❌ Rejected"
                     st.write(f"**{decision}** by {rv['consultant_name']} — {str(rv['reviewed_at'])[:10]}")
@@ -472,15 +472,15 @@ def _my_projects(actor):
 
 
 def _assigned_companies(actor):
-    st.title("Assigned companies")
-    st.caption("Construction companies the consultant has assigned to your projects. "
-               "They can see your brief and may send quotations — you will review "
-               "their proposals under 'Proposals & Decision'.")
+    st.title("Historical company assignments")
+    st.caption("Construction companies recorded as assigned to your projects. "
+               "Current marketplace projects are open to eligible companies, "
+               "and you review proposals under 'Proposals & Decision'.")
     rows = list_customer_assigned_companies(actor)
     if not rows:
-        theme.empty_state("🏢", "No companies assigned yet",
-                          "Once the consultant approves your brief and assigns a construction "
-                          "company, it will appear here.")
+        theme.empty_state("🏢", "No company assignments recorded",
+                          "Current marketplace projects are open to eligible construction "
+                          "companies. Historical assignments, when present, appear here.")
         return
     # Group by project for readability.
     by_project = {}

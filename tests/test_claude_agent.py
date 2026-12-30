@@ -146,6 +146,46 @@ class TestClaudeAgent(unittest.TestCase):
         self.assertIn("any order", low)
         self.assertIn("creating a duplicate", low)
 
+    def test_system_instruction_answers_human_review_clearly(self):
+        low = agent.SYSTEM_INSTRUCTION.lower()
+        self.assertIn("no active human consultant", low)
+        self.assertIn("no human consultant approval gate", low)
+        self.assertIn("ai consultant helps customers analyze and improve", low)
+        self.assertIn("eligible construction companies can view it", low)
+        self.assertIn("customer compares proposals and selects a company", low)
+        self.assertIn("never say you do not know whether", low)
+        self.assertIn("never suggest that a human might review", low)
+        self.assertIn("buildconsult does not currently have a human consultant", low)
+
+    def test_system_instruction_supports_somali_and_english(self):
+        low = agent.SYSTEM_INSTRUCTION.lower()
+        self.assertIn("if the customer writes in somali, respond naturally in somali", low)
+        self.assertIn("if the customer writes in english, respond in english", low)
+        self.assertIn("dominant language", low)
+        self.assertIn("explicitly requests another language", low)
+        self.assertIn("maintain the selected language", low)
+        self.assertIn("customer switches languages", low)
+        self.assertIn("ordinary customers in somaliland", low)
+        self.assertIn("avoid awkward word-for-word translations", low)
+        self.assertIn("preserve important technical terms in english", low)
+        self.assertIn("if the customer asks in somali", low)
+        self.assertIn("maya. buildconsult hadda ma laha", low)
+
+    def test_language_switch_preserves_conversation_history(self):
+        ag = self._agent([
+            _response(_block("text", text="Hubaal, waxaan kaa caawinayaa.")),
+            _response(_block("text", text="Yes, I can continue in English.")),
+        ])
+        ag.respond("Waxaan rabaa inaan dhisto guri dabaq ah Hargeysa.")
+        ag.respond("Now continue in English.")
+        second_call_messages = ag._client.messages.calls[1]["messages"]
+        self.assertIn("Waxaan rabaa inaan dhisto guri dabaq ah Hargeysa.",
+                      second_call_messages[0]["content"])
+        self.assertIn("Hubaal, waxaan kaa caawinayaa.",
+                      second_call_messages[1]["content"][0].text)
+        self.assertIn("Now continue in English.",
+                      second_call_messages[2]["content"])
+
     def test_max_tool_rounds_is_safe(self):
         ag = self._agent([
             _response(_block("tool_use", id=f"t{i}", name="search_construction_companies", input={}))

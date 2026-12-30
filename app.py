@@ -93,18 +93,18 @@ def _about_page():
          "them into a structured project brief. It can estimate costs illustratively and "
          "surface suitable companies — but it never approves projects or contacts builders "
          "on its own."),
-        ("🧑‍💼", "How consultants coordinate",
-         "Every brief is reviewed by a human consultant who checks details, assesses budget "
-         "feasibility, assigns suitable companies, shares proposals, and arranges introductions. "
-         "Human judgement stays at the centre of every decision."),
+        ("🧑‍💼", "How project coordination works",
+         "The AI Consultant helps organize your requirements and improve your brief. "
+         "When you submit your project, it becomes available to eligible construction "
+         "companies, which can review the brief and submit proposals."),
         ("🏢", "How companies participate",
-         "Construction companies see only the projects assigned to them, review the brief, "
-         "and submit structured quotations. They never see customer details unless the "
-         "consultant explicitly shares them."),
+         "Construction companies see open projects, review the brief, and submit structured "
+         "quotations. Customer contact details remain private until the customer selects "
+         "a company."),
         ("✅", "How you decide",
-         "You receive shared proposals, compare price, timeline, included and excluded scope, "
-         "and choose the company you want to build with. The consultant records the "
-         "introduction — the contract is between you and the builder."),
+         "You receive proposals, compare price, timeline, included and excluded scope, "
+         "and choose the company you want to build with. The selected company can then "
+         "contact you directly — the contract is between you and the builder."),
     ]
     for icon, title, body in blocks:
         st.markdown(_card(icon, title, body), unsafe_allow_html=True)

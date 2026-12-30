@@ -219,6 +219,10 @@ p, li, .stMarkdown { color: var(--bc-ink-2); font-size: 0.95rem; line-height: 1.
     background: var(--bc-tint) !important; color: var(--bc-navy) !important;
     transition: all .15s ease !important;
 }
+.stButton > button span, .stFormSubmitButton > button span,
+.stButton > button p, .stFormSubmitButton > button p {
+    color: inherit !important;
+}
 .stButton > button:hover, .stFormSubmitButton > button:hover {
     background: #B7AAA2 !important; border-color: var(--bc-teal) !important; transform: translateY(-1px);
 }
@@ -273,9 +277,24 @@ input:disabled, textarea:disabled {
 .stSelectbox input {
     color: var(--bc-ink) !important;
 }
+.stSelectbox [data-baseweb="select"] span {
+    color: inherit !important;
+}
 [data-baseweb="menu"] [role="option"],
 [data-baseweb="menu"] li {
     color: var(--bc-ink) !important;
+}
+[data-baseweb="menu"] [role="option"] *,
+[data-baseweb="menu"] li * {
+    color: inherit !important;
+}
+[data-baseweb="menu"] [role="option"][aria-selected="true"] {
+    background: #D0C0B4 !important;
+    color: #19110D !important;
+}
+[data-baseweb="menu"] [role="option"]:hover {
+    background: #E8DCCB !important;
+    color: #19110D !important;
 }
 [data-baseweb="popover"] {
     background: #F5EFE6 !important;
@@ -307,9 +326,15 @@ input:disabled, textarea:disabled {
     padding: 10px 18px !important; font-weight: 600 !important; font-size: .88rem !important;
     color: var(--bc-ink-2) !important; border-radius: 10px 10px 0 0 !important;
 }
+.stTabs [data-baseweb="tab"] * {
+    color: inherit !important;
+}
 .stTabs [aria-selected="true"] {
     color: var(--bc-navy) !important;
     border-bottom: 2.5px solid var(--bc-amber) !important;
+}
+.stTabs [aria-selected="true"] * {
+    color: var(--bc-navy) !important;
 }
 
 /* ---------- Expanders ---------- */
@@ -364,6 +389,26 @@ details[open] summary { border-bottom: 1px solid var(--bc-line); }
     color: #fff;
     border-bottom-right-radius: 6px;
 }
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] p,
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] span,
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] strong,
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] em,
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] li,
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] ul,
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] ol,
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] blockquote,
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] h1,
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] h2,
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] h3,
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] h4,
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] h5,
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] h6 {
+    color: #FFFFFF !important;
+}
+[data-testid="stChatMessageContent"][aria-label="Chat message from user"] a {
+    color: #F5D9A7 !important;
+    text-decoration-color: #F5D9A7;
+}
 [data-testid="stChatMessageContent"][aria-label="Chat message from assistant"] {
     margin-right: auto;
     margin-left: 0;
@@ -379,8 +424,21 @@ details[open] summary { border-bottom: 1px solid var(--bc-line); }
 [data-testid="stChatMessageContent"] th {
     color: inherit;
 }
+[data-testid="stChatMessageContent"] h1,
+[data-testid="stChatMessageContent"] h2,
+[data-testid="stChatMessageContent"] h3,
+[data-testid="stChatMessageContent"] h4,
+[data-testid="stChatMessageContent"] h5,
+[data-testid="stChatMessageContent"] h6,
+[data-testid="stChatMessageContent"] blockquote {
+    color: inherit !important;
+}
 [data-testid="stChatMessageContent"][aria-label="Chat message from user"] a {
-    color: #BFE3FF;
+    color: #F5D9A7 !important;
+}
+[data-testid="stChatMessageContent"][aria-label="Chat message from assistant"] a {
+    color: #522D14 !important;
+    text-decoration-color: #AE5A3A;
 }
 [data-testid="stChatMessageContent"] code {
     font-size: .85em;
@@ -459,6 +517,12 @@ section[data-testid="stSidebar"] .stButton > button {
 section[data-testid="stSidebar"] .stButton > button span {
     color: #19110D !important;
 }
+section[data-testid="stSidebar"] .stButton > button p {
+    color: #19110D !important;
+}
+section[data-testid="stSidebar"] [data-baseweb="select"] span {
+    color: #19110D !important;
+}
 section[data-testid="stSidebar"] .stButton > button:hover {
     background: #D0C0B4 !important;
     border-color: #AE5A3A !important;
@@ -469,6 +533,9 @@ section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-pr
     border-color: #AE5A3A !important;
 }
 section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"] span {
+    color: #fff !important;
+}
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"] p {
     color: #fff !important;
 }
 
@@ -634,6 +701,39 @@ section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-pr
     color: #19110D !important;
     border-left: 4px solid #AE5A3A !important;
 }
+.stInfo {
+    background: #D0C0B4 !important;
+    color: #19110D !important;
+    border-left: 4px solid #595350 !important;
+}
+
+/* Native Streamlit alert structure (current testids + legacy classes). */
+[data-testid="stAlert"] * {
+    color: inherit !important;
+}
+[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]),
+[data-testid="stAlert"][kind="success"],
+.stSuccess {
+    background: #DDE1D7 !important;
+    color: #19110D !important;
+    border-left: 4px solid #78816A !important;
+}
+[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]),
+[data-testid="stAlert"][kind="warning"],
+.stWarning {
+    background: #D0C0B4 !important;
+    color: #19110D !important;
+    border-left: 4px solid #AE5A3A !important;
+}
+[data-testid="stAlert"]:has([data-testid="stAlertContentError"]),
+[data-testid="stAlert"][kind="error"],
+.stError {
+    background: #F2D8CC !important;
+    color: #19110D !important;
+    border-left: 4px solid #AE5A3A !important;
+}
+[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]),
+[data-testid="stAlert"][kind="info"],
 .stInfo {
     background: #D0C0B4 !important;
     color: #19110D !important;

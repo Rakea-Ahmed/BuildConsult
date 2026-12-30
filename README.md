@@ -2,10 +2,10 @@
 
 An AI-assisted construction consultancy and intermediary for Hargeisa. Customers
 describe their dream home; the AI consultant organises requirements into a
-structured brief; a **human consultant** reviews, matches builders, shares
-proposals, and introduces the customer to the company they choose. The customer
-signs a **direct agreement** with the builder — the platform never contracts on
-their behalf.
+structured brief; the customer submits the project to eligible construction
+companies; companies submit proposals; and the customer compares proposals and
+chooses a builder. The customer signs a **direct agreement** with the builder —
+the platform never contracts on their behalf.
 
 ## Three portals, one database
 
@@ -23,11 +23,12 @@ their behalf.
 
 ## Project workflow
 
-`draft → submitted → under_review → approved → company_assigned →
-proposals_received → proposals_shared → customer_selected → introduced → closed`
+Current marketplace lifecycle:
+`draft → open_for_proposals → proposals_received → customer_selected → closed`
 
-Every transition requires an explicit authorised action and is recorded in
-`project_status_history` + `consultant_actions`. Nothing advances automatically.
+Historical consultant-gated statuses and records remain preserved for
+compatibility, but current customer submission opens the project to eligible
+companies immediately. No human consultant approval step is required.
 
 ## Real vs demo companies
 
